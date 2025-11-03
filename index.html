@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido pelo WhatsApp</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Cabeçalho -->
+        <div class="has-text-centered mb-5">
+            <h1 class="title is-1 has-text-white">
+                <i class="fab fa-whatsapp"></i> Pedido WhatsApp
+            </h1>
+            <p class="subtitle has-text-white">Monte seu pedido e envie direto pelo WhatsApp</p>
+        </div>
+
+        <!-- Informação de Importação -->
+        <div class="notification is-info is-light mb-4">
+            <button class="delete" onclick="this.parentElement.style.display='none'"></button>
+            <strong>💡 Como importar:</strong> Seu arquivo Excel/CSV deve ter as colunas: 
+            <strong>Código, Descrição, Preço, Quantidade, Unidade</strong>
+        </div>
+
+        <!-- Card de Formulário -->
+        <div class="card mb-5">
+            <header class="card-header">
+                <p class="card-header-title">
+                    <i class="fas fa-plus-circle mr-2"></i> Adicionar Produto
+                </p>
+            </header>
+            <div class="card-content">
+                <!-- Container de Notificações -->
+                <div id="notificationContainer"></div>
+
+                <form id="productForm">
+                    <div class="columns is-multiline">
+                        <div class="column is-6-tablet is-12-mobile">
+                            <div class="field">
+                                <label class="label">Código do Produto <span class="has-text-grey-light">(Opcional)</span></label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" id="codigo" placeholder="Ex: 001">
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-barcode"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="column is-6-tablet is-12-mobile">
+                            <div class="field">
+                                <label class="label">Descrição do Produto <span class="has-text-danger">*</span></label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" id="descricao" placeholder="Ex: Camiseta Branca M" required>
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-box"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="column is-6-tablet is-12-mobile">
+                            <div class="field">
+                                <label class="label">Preço <span class="has-text-grey-light">(Opcional)</span></label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="number" id="preco" placeholder="0.00" step="0.01" min="0">
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="column is-6-tablet is-12-mobile">
+                            <div class="field">
+                                <label class="label">Quantidade <span class="has-text-danger">*</span></label>
+                                <div class="field has-addons">
+                                    <div class="control is-expanded has-icons-left">
+                                        <input class="input" type="number" id="quantidade" placeholder="1" min="0.01" step="0.01" value="1" required>
+                                        <span class="icon is-small is-left">
+                                            <i class="fas fa-sort-numeric-up"></i>
+                                        </span>
+                                    </div>
+                                    <div class="control">
+                                        <div class="select">
+                                            <select id="unidade">
+                                                <option value="Un">Un</option>
+                                                <option value="Lata">Lata</option>
+                                                <option value="PC">PC</option>
+                                                <option value="Fardo">Fardo</option>
+                                                <option value="Cartela">Cartela</option>
+                                                <option value="Tubo">Tubo</option>
+                                                <option value="Barra">Barra</option>
+                                                <option value="Galão">Galão</option>
+                                                <option value="Saco">Saco</option>
+                                                <option value="Rolo">Rolo</option>
+                                                <option value="Kit">Kit</option>
+                                                <option value="Jogo">Jogo</option>
+                                                <option value="Kg">Kg</option>
+                                                <option value="g">Gramas</option>
+                                                <option value="L">Litro(s)</option>
+                                                <option value="ml">ml</option>
+                                                <option value="m">Metro(s)</option>
+                                                <option value="cm">cm</option>
+                                                <option value="Caixa">Caixa</option>
+                                                <option value="Pacote">Pacote</option>
+                                                <option value="Dúzia">Dúzia</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="control">
+                            <button type="submit" class="button is-primary is-fullwidth is-medium">
+                                <span class="icon">
+                                    <i class="fas fa-plus"></i>
+                                </span>
+                                <span>Adicionar Produto</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Card de Lista de Produtos -->
+        <div class="card">
+            <header class="card-header">
+                <p class="card-header-title">
+                    <i class="fas fa-shopping-cart mr-2"></i> Seu Pedido (<span id="itemCount">0</span> itens)
+                </p>
+            </header>
+            <div class="card-content">
+                <!-- Botões de Importar/Exportar -->
+                <div class="buttons are-small mb-4">
+                    <button class="button is-info is-light" onclick="document.getElementById('importFile').click()">
+                        <span class="icon">
+                            <i class="fas fa-file-import"></i>
+                        </span>
+                        <span>Importar</span>
+                    </button>
+                    <div class="dropdown is-hoverable" id="exportDropdown">
+                        <div class="dropdown-trigger">
+                            <button class="button is-success is-light">
+                                <span class="icon">
+                                    <i class="fas fa-file-export"></i>
+                                </span>
+                                <span>Exportar</span>
+                                <span class="icon is-small">
+                                    <i class="fas fa-angle-down"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <a class="dropdown-item" onclick="exportToExcel()">
+                                    <span class="icon">
+                                        <i class="fas fa-file-excel"></i>
+                                    </span>
+                                    Excel (.xlsx)
+                                </a>
+                                <a class="dropdown-item" onclick="exportToCSV()">
+                                    <span class="icon">
+                                        <i class="fas fa-file-csv"></i>
+                                    </span>
+                                    CSV (.csv)
+                                </a>
+                                <a class="dropdown-item" onclick="exportToPDF()">
+                                    <span class="icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </span>
+                                    PDF (.pdf)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <input type="file" id="importFile" accept=".xlsx,.xls,.csv" style="display: none;" onchange="importFile(event)">
+
+                <div id="productList"></div>
+
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-shopping-basket"></i>
+                    <p class="title is-5">Nenhum produto adicionado</p>
+                    <p class="subtitle is-6">Comece adicionando produtos ao seu pedido</p>
+                </div>
+
+                <div id="totalSection" style="display: none;">
+                    <div class="total-box">
+                        <div class="columns is-mobile">
+                            <div class="column">
+                                <p class="title is-4 has-text-white mb-0">Total:</p>
+                            </div>
+                            <div class="column has-text-right">
+                                <p class="title is-3 has-text-white mb-0">R$ <span id="totalPrice">0.00</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="card-footer" id="whatsappSection" style="display: none;">
+                <div class="card-footer-item" style="display: block; padding: 1.5rem;">
+                    <div class="buttons">
+                        <button onclick="sendWhatsApp()" class="button is-success is-fullwidth whatsapp-btn">
+                            <span class="icon is-large">
+                                <i class="fab fa-whatsapp"></i>
+                            </span>
+                            <span>Compartilhar Pedido pelo WhatsApp</span>
+                        </button>
+                    </div>
+                    <p class="help has-text-centered">Clique para abrir o WhatsApp e escolher o contato da sua lista</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

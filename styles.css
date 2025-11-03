@@ -1,0 +1,140 @@
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .card-header-title {
+            color: white;
+            justify-content: center;
+        }
+
+        .product-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #25D366;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-text {
+            vertical-align: middle;
+        }
+
+        .icon-text .icon {
+            margin-right: 0.25rem;
+        }
+
+        .whatsapp-btn {
+            background: #25D366 !important;
+            border-color: #25D366 !important;
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E !important;
+            transform: scale(1.05);
+        }
+
+        .total-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .field-label {
+            font-weight: 600;
+            color: #363636;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #7a7a7a;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 0 10px;
+            }
+
+            .card-content {
+                padding: 1rem;
+            }
+
+            .buttons.are-small {
+                flex-wrap: wrap;
+            }
+        }
+
+        .dropdown-item {
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .dropdown-item .icon {
+            margin-right: 0.5rem;
+        }
+
+        #notificationContainer {
+            position: relative;
+            z-index: 10;
+        }
+
+        #notificationContainer .notification {
+            animation: slideIn 0.3s ease-out;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification strong {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    
